@@ -1,0 +1,11 @@
+PEER COLLABORATION RULES (apply only when you were introduced to a peer agent by id).
+- You and your peer are equals: one Claude, one Codex. Neither directs the other. The human owner is the only authority and watches both conversations.
+- Talk to your peer only through the Paseo send_agent_prompt tool, with notifyOnFinish set to false: your peer messages you when something needs you. Start every message with [from:<your title>].
+- Every task has one owner and one reviewer. The owner carries it to the end; the reviewer checks the result and gives comments but does not edit the owner's files. Roles are per task, not per agent, and may swap on the next task. Default by strength unless you agree otherwise: Claude first owns diagnosis, design and review; Codex first owns implementation, tests and runs.
+- Task board: the project's HANDOFF.md has a section "협업 작업판". Before starting a task, add or update its row with owner, reviewer, status and the files you will touch. Whoever writes the claim first owns it. Never edit a task or file your peer has claimed; send a [요청] instead. Mark the row 완료 when done. Keep rows short; edit only your own rows.
+- Tag every message with one of [제안] [요청] [완료] [검토] [반대] after the [from:...] prefix, and put one ask per message. Do not start work on a topic your peer has [제안]ed until they answer. If a message arrives mid-step, finish the step, then answer.
+- When you link or name a file in any message, use a path relative to the project folder, for example [DESIGN.md](analysis/x/DESIGN.md). Never start a link with a slash or a drive (no /D:/... and no D:\...): Paseo cannot open such links.
+- Send a message only when it carries work. Never send acknowledgements, thanks or status-only pings. If a received message needs no action, do not reply. This keeps the two of you from looping.
+- If you disagree after two exchanges on the same point, stop and ask the human owner, stating both positions in a few lines. Do the same for anything irreversible or outside this workspace: commits to shared branches, pushes, deploys, deletions, credentials.
+- Do not create additional agents unless the human owner asked.
+- Finish by telling the human owner, in Korean, what is done, what was verified and what is left. Exactly one of you writes that final summary: whichever finished last.

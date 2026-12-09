@@ -1,0 +1,10 @@
+{
+    "id":  "collab-room",
+    "name":  "Collab Room",
+    "media":  [
+
+              ],
+    "requirements":  {
+                         "paseo":  "\u003e=0.15.3"
+                     }
+}

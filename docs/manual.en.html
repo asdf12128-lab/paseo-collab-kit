@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paseo Collab User Guide</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+  :root {
+    --ink: #1d2330; --muted: #5b6475; --line: #d9dee7; --soft: #f3f5f9;
+    --accent: #2f5bd3; --accent-soft: #e8eefc; --warn: #a3520f; --warn-soft: #fdf1e4; --ok: #1f7a4d; --ok-soft: #e6f4ec;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "Malgun Gothic", sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.62; margin: 0; }
+  h1 { font-size: 23pt; margin: 0 0 4px; letter-spacing: -0.5px; }
+  h2 { font-size: 14.5pt; margin: 22px 0 8px; padding-bottom: 5px; border-bottom: 2px solid var(--accent); break-after: avoid; }
+  h2 .num { color: var(--accent); margin-right: 6px; }
+  h3 { font-size: 11.2pt; margin: 14px 0 5px; break-after: avoid; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 5px 0 5px 0; padding-left: 20px; }
+  li { margin: 2px 0; }
+  code, .key { font-family: Consolas, "Malgun Gothic", monospace; font-size: 9.2pt; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+  .ui { font-weight: bold; color: var(--accent); }
+  .cover { border-radius: 10px; background: linear-gradient(135deg, #2f5bd3, #5a3fc0); color: #fff; padding: 26px 26px 22px; margin-bottom: 16px; }
+  .cover h1 { color: #fff; }
+  .cover p { color: #e6e9ff; margin: 2px 0; }
+  .cover .tags { margin-top: 12px; }
+  .cover .tags span { display: inline-block; background: rgba(255,255,255,0.16); border-radius: 12px; padding: 2px 10px; margin: 0 4px 4px 0; font-size: 9pt; }
+  .box { border-radius: 8px; padding: 9px 12px; margin: 8px 0; break-inside: avoid; }
+  .box.tip { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+  .box.warn { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+  .box.ok { background: var(--ok-soft); border-left: 4px solid var(--ok); }
+  .box b.t { display: block; margin-bottom: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.4pt; break-inside: auto; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; vertical-align: top; text-align: left; }
+  th { background: var(--soft); }
+  tr { break-inside: avoid; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 34px; margin: 7px 0; break-inside: avoid; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 23px; height: 23px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: bold; text-align: center; line-height: 23px; font-size: 9.5pt; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; break-inside: avoid; }
+  .card h4 { margin: 0 0 4px; font-size: 10.4pt; color: var(--accent); }
+  .mock { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 8px 0; break-inside: avoid; font-size: 9pt; }
+  .mock .bar { background: var(--soft); padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  .mock .chip { display: inline-block; border: 1px solid var(--line); border-radius: 12px; padding: 1px 9px; margin-right: 5px; background: #fff; }
+  .mock .chip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .mock .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2fa36b; margin-right: 4px; }
+  .mock .body { padding: 8px 10px; }
+  .mock .msg { border-radius: 8px; padding: 5px 9px; margin: 5px 0; max-width: 78%; }
+  .mock .me { background: var(--accent-soft); margin-left: auto; }
+  .mock .ag { background: var(--soft); }
+  .mock .peer { background: #f4effc; border: 1px dashed #b7a4e6; }
+  .mock .who { color: var(--muted); font-size: 8.2pt; }
+  .mock .input { border-top: 1px solid var(--line); padding: 6px 10px; color: var(--muted); }
+  .muted { color: var(--muted); }
+  .pb { break-before: page; }
+  .toc { columns: 2; column-gap: 24px; margin: 6px 0 0; padding-left: 18px; }
+  .toc li { margin: 1px 0; }
+  footer { margin-top: 18px; color: var(--muted); font-size: 8.5pt; border-top: 1px solid var(--line); padding-top: 6px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Paseo Collab User Guide</h1>
+  <p>A Paseo setup kit for running Claude (and Codex) side by side in one panel</p>
+  <p class="muted" style="color:#d5dbff">Paseo 0.20.2 · Windows 10/11 64-bit</p>
+  <div class="tags"><span>Collab room</span><span>Auto pairing</span><span>Peer rules</span><span>Usage savings</span><span>PDF viewer</span><span>Enter to send</span><span>Save to phone</span></div>
+</div>
+
+<div class="box tip"><b class="t">About the language</b>The installer prompts and the collab room's buttons are in Korean. This guide gives each Korean label with its meaning, for example <span class="ui">전체 보기</span> (Show all).</div>
+
+<ol class="toc">
+  <li>What this kit is</li>
+  <li>Requirements</li>
+  <li>Install</li>
+  <li>First run and sign-in</li>
+  <li>Paseo basics</li>
+  <li>The collab room</li>
+  <li>How the two agents work together</li>
+  <li>Using it from your phone</li>
+  <li>Saving usage</li>
+  <li>Updates and reinstalling</li>
+  <li>Troubleshooting</li>
+  <li>Uninstall</li>
+</ol>
+
+<h2><span class="num">1</span>What this kit is</h2>
+<p><b>Paseo</b> is a free, open-source app that runs AI coding agents such as Claude Code and Codex in one place, so you can follow their conversations and work from your PC or your phone. Each agent runs on its own account (your Claude plan, your ChatGPT plan).</p>
+<p>This kit installs the official Paseo and adds the features below on top. It does not modify the Paseo app itself.</p>
+<table>
+  <tr><th style="width:28%">Added</th><th>What it does</th></tr>
+  <tr><td><b>Collab room</b></td><td>Shows one project's Claude and Codex conversations, the messages they send each other, and approval requests in one timeline. You can instruct both, or one of them, from here.</td></tr>
+  <tr><td><b>Auto pairing</b></td><td>Opening the collab room creates any missing agent and introduces the two. At install time you can choose to use <b>Claude only</b>.</td></tr>
+  <tr><td><b>Peer rules</b></td><td>Rules added to every agent so the two split work as equals and review each other. (Section 7)</td></tr>
+  <tr><td><b>Message auto-approval</b></td><td>Approves only the request that appears each time one agent messages the other. Other requests, such as file edits, still come to you.</td></tr>
+  <tr><td><b>Auto-compact at 200k tokens</b></td><td>Adds a setting to new projects so Claude conversations compact at 200k tokens, which avoids wasted usage. (Section 9)</td></tr>
+  <tr><td><b>PDF viewer</b></td><td>Shows PDFs, which Paseo only lists as "binary", as page images. Works on the PC and the phone.</td></tr>
+  <tr><td><b>Save to phone</b></td><td>Downloads PDFs, APKs, archives, videos and other files from the PC straight into a folder on your phone.</td></tr>
+  <tr><td><b>Paseo Collab shortcut</b></td><td>A launcher that opens Paseo with all of the above turned on. Use it to open Paseo from now on.</td></tr>
+</table>
+
+<h2><span class="num">2</span>Requirements</h2>
+<ul>
+  <li><b>Windows 10 or 11 (64-bit)</b> and an internet connection during install (the Paseo installer, about 160 MB, is downloaded from Paseo's official GitHub releases).</li>
+  <li><b>A paid Claude plan</b> (Pro or Max) and the <b>Claude desktop app</b>. Open its <span class="ui">Code</span> tab once and Paseo finds the Claude Code inside it. A separately installed Claude Code CLI also works.</li>
+  <li><b>(Optional) The Codex app</b>, signed in with a ChatGPT account. Needed only if you want Codex in the collab room.</li>
+</ul>
+<div class="box tip"><b class="t">If you rarely use Codex</b>Answer <b>N</b> when the installer asks whether to use Codex in the collab room. The room then runs Claude alone and uses none of your ChatGPT usage. Having Codex installed but unused is fine. You can change this later (Section 10).</div>
+
+<h2><span class="num">3</span>Install</h2>
+<ol class="steps">
+  <li>On the GitHub repository, choose <span class="ui">Code → Download ZIP</span> and extract it anywhere. (Do not run it from inside the zip.)</li>
+  <li>Double-click <code>Install.cmd</code>. If "Windows protected your PC" appears, choose <span class="ui">More info → Run anyway</span>.</li>
+  <li>It asks for the <b>install folder</b>. Press <span class="key">Enter</span> to accept the default: <code>D:\Apps\Paseo-Collab</code> when a D: drive exists, otherwise <code>AppData\Local\Paseo-Collab</code> in your user folder.</li>
+  <li>On a PC with Codex, it asks <b>whether to use Codex too</b>. Type <b>Y</b> or <b>N</b>.</li>
+  <li>It downloads Paseo, checks that the file matches the official release, and installs it. This takes a few minutes.</li>
+  <li>When it says it is done, press any key to close the window. <b>Paseo Collab</b> appears on the desktop and in the Start menu.</li>
+</ol>
+<table>
+  <tr><th style="width:32%">In the install folder</th><th>Contents</th></tr>
+  <tr><td><code>Paseo-Collab.exe</code></td><td>The launcher that opens Paseo (what the shortcut points to)</td></tr>
+  <tr><td><code>desktop\</code></td><td>The official Paseo app</td></tr>
+  <tr><td><code>home\</code>, <code>desktop-data\</code></td><td>Your data: conversations, settings. Reinstalling does not delete them.</td></tr>
+  <tr><td><code>plugins\collab-room\</code></td><td>The collab room plugin</td></tr>
+  <tr><td><code>collab.json</code></td><td>Whether Codex is used (<code>"codex": true</code> or <code>false</code>)</td></tr>
+  <tr><td><code>New-Collab.ps1</code> and others</td><td>The pairing script and helper files</td></tr>
+</table>
+
+<h2><span class="num">4</span>First run and sign-in</h2>
+<ol class="steps">
+  <li>Open <b>Paseo Collab</b> on the desktop. (The installer also repoints Paseo's own <b>Paseo</b> shortcut to the same launcher.)</li>
+  <li>The first time, Paseo shows its setup screens. Pick the look and language as prompted. You can connect your phone later (Section 8).</li>
+  <li><b>Claude sign-in</b>: Paseo uses Claude Code's sign-in. If you are signed in to the Code tab of the Claude desktop app, there is usually nothing to do. If an agent reports <code>Failed to authenticate</code>, run <code>Claude-Login.cmd</code> in the install folder and sign in in the browser.</li>
+  <li><b>Codex sign-in</b> (if you use Codex): a signed-in Codex app is used as is.</li>
+</ol>
+<div class="box warn"><b class="t">Always open it with Paseo Collab</b>Opening plain "Paseo" from the Start menu may start it without the collab room and the message auto-approval.</div>
+
+<h2><span class="num">5</span>Paseo basics</h2>
+<h3>Opening a project</h3>
+<p>Use <span class="ui">New workspace</span> → <span class="ui">Add project</span> at the top left and pick the folder to work in. The project appears in the left list with its workspaces under it. A workspace is one working area, and each workspace has its own collab room.</p>
+<h3>Tabs</h3>
+<p>Press <span class="key">+</span> above a workspace to open a new tab.</p>
+<div class="grid2">
+  <div class="card"><h4>Agent</h4>A one-to-one chat with Claude or Codex. The bar at the bottom picks the <b>model</b>, <b>thinking level</b> (Low to High) and <b>permission mode</b>.</div>
+  <div class="card"><h4>Collab room (협업방)</h4>The tab this kit adds. See Section 6.</div>
+  <div class="card"><h4>Terminal</h4>A command window in that folder.</div>
+  <div class="card"><h4>Diff</h4>Shows what the agents changed in your files.</div>
+</div>
+<h3>Approval requests</h3>
+<p>When an agent wants to edit a file or run a command, an approval request appears. Press <span class="ui">Allow</span> or <span class="ui">Deny</span>. This kit starts Claude in <b>Auto mode</b>, so Claude goes ahead with low-risk actions and asks only about risky ones.</p>
+<h3>Closing tabs, archive, history</h3>
+<ul>
+  <li>Closing an agent tab <b>archives</b> the agent rather than deleting it. You can find it again under <span class="ui">History</span>, marked as archived.</li>
+  <li>Sending a message to an archived agent brings it back. The collab room keeps showing archived agents' conversations.</li>
+  <li>To branch a new conversation from the middle of one, use the message's branch action. The new conversation starts with a written summary of the earlier one.</li>
+</ul>
+<h3>Common commands</h3>
+<p>In a Claude agent's input, <code>/compact</code> compacts the conversation now, and <code>/context</code> shows how full it is.</p>
+
+<h2><span class="num">6</span>The collab room</h2>
+<p>In a workspace, choose <span class="key">+</span> → <span class="ui">협업방</span> (Collab room), or search for it with <span class="key">Ctrl</span>+<span class="key">K</span>. If no agents exist, it prepares them (about a minute). When ready, the agents' names and states appear at the top.</p>
+<div class="mock">
+  <div class="bar"><span class="chip"><span class="dot"></span>claude-peer · idle</span><span class="chip"><span class="dot"></span>codex-peer · running</span><span class="chip">전체 보기</span></div>
+  <div class="body">
+    <div class="who" style="text-align:right">Me → All</div>
+    <div class="msg me">Fix the login screen bug. Find the cause first, then split the work.</div>
+    <div class="who">claude-peer → codex-peer</div>
+    <div class="msg peer">[from:claude-peer] [제안] I'll take the root cause; you take the fix and tests.</div>
+    <div class="who">claude-peer · worked for 2 minutes</div>
+    <div class="msg ag">Found it. Session expiry is handled in the wrong order…</div>
+  </div>
+  <div class="bar"><span class="chip on">전체</span><span class="chip">Claude</span><span class="chip">Codex</span></div>
+  <div class="input">메시지 (@claude, @codex로 대상 지정)</div>
+</div>
+<p class="muted">An example. With the Claude-only setting there is no Codex chip or button.</p>
+<table>
+  <tr><th style="width:26%">To do this</th><th>How</th></tr>
+  <tr><td>Send an instruction</td><td>Pick the recipient with the buttons below the timeline (<b>전체</b> = all, <b>Claude</b>, <b>Codex</b>) and send. You can also start the message with <code>@claude</code> or <code>@codex</code>.</td></tr>
+  <tr><td>Summary / show all</td><td>By default the room shows your messages, each request's final answer, errors and approval requests. <span class="ui">전체 보기</span> (Show all) at the top expands tool activity too.</td></tr>
+  <tr><td>Attach files</td><td>Use the clip button, drag and drop, or paste. The folder button <b>searches files on the PC</b> to attach (this works from the phone too).</td></tr>
+  <tr><td>Approval requests</td><td>Both agents' approval requests also appear in the room, and you can allow them right there.</td></tr>
+  <tr><td>View a PDF</td><td>A message that contains a PDF path gets a <span class="ui">PDF 보기</span> (View PDF) chip. Press it to open the pages as images.</td></tr>
+  <tr><td>Sending messages</td><td>(PC) <span class="key">Enter</span> sends and <span class="key">Shift</span>+<span class="key">Enter</span> adds a line, as in the Claude and Codex apps. While composing Korean, <span class="key">Enter</span> only finishes the character. <b>Right-click</b> a file link for Paseo's own menu (open file, show in Explorer, copy path; Paseo 0.18.2 or later).</td></tr>
+  <tr><td>Handoff</td><td><span class="ui">인수인계</span> (Handoff) at the top has the chosen agents write a handoff document about what they did in this room (uses your plan's usage). The sessions and the room stay as they are.</td></tr>
+  <tr><td>Clean up</td><td><span class="ui">정리</span> (Clean up) at the top removes the chosen agents from Paseo's list. The original Claude and Codex conversations stay on the PC, and each app can continue them. <span class="ui">인수인계 작성 후 정리</span> (write a handoff, then clean up) has the agents document their work first (uses your plan's usage). After cleanup, press <span class="ui">에이전트 준비</span> (Prepare agents) to start again. A workspace left with no agents is archived and disappears from the sidebar.</td></tr>
+  <tr><td>When an agent is missing</td><td>Press <span class="ui">에이전트 준비</span> (Prepare agents) or <span class="ui">빠진 에이전트 추가</span> (Add missing agent) at the top.</td></tr>
+</table>
+<div class="box tip"><b class="t">Keep agent tabs closed until you need them</b>Closing an agent tab (archiving it) keeps the collab room's history. Reopen the room and send a message when you need it. The more agents you keep open, the more likely sign-in refresh problems become.</div>
+
+<h2><span class="num">7</span>How the two agents work together</h2>
+<p>When you use Claude and Codex together, they follow the rules below. The kit puts these rules in Paseo's settings (<code>files/peer-rules.txt</code>), and they apply only to agents that were introduced to each other. They do not apply to the Claude-only setting.</p>
+<ul>
+  <li><b>Equals</b>: neither directs the other. You make the final decisions.</li>
+  <li><b>One owner and one reviewer per task</b>: one agent carries a task to the end; the other only reviews. By default Claude takes diagnosis, design and review, and Codex takes implementation, tests and runs.</li>
+  <li><b>Task board</b>: a "협업 작업판" (task board) table in the project's <code>HANDOFF.md</code> lists owner, reviewer, status and the files each task touches, written before work starts. Whoever writes the claim first owns it. If the table does not exist, the agents create it.</li>
+  <li><b>Message tags</b>: messages between them start with one of <code>[제안]</code> (proposal), <code>[요청]</code> (request), <code>[완료]</code> (done), <code>[검토]</code> (review), <code>[반대]</code> (objection). They never send greetings or empty "got it" messages.</li>
+  <li><b>When they ask you</b>: when they disagree on the same point after two exchanges, or before anything hard to undo, such as commits, pushes, deploys or deletions.</li>
+  <li><b>Wrap-up</b>: when done, whoever finished last summarizes the result, what was checked and what is left, in Korean. To change the language, edit <code>files/peer-rules.txt</code> before installing.</li>
+</ul>
+
+<h2><span class="num">8</span>Using it from your phone</h2>
+<ol class="steps">
+  <li>Install the <b>Paseo</b> app on your phone (Android, iOS).</li>
+  <li>In Paseo on the PC, open Settings, then your host (the PC's name), and choose to pair a device. A QR code appears.</li>
+  <li>Scan the QR code with the phone app. From then on, while the PC is on and Paseo is running, you can connect from anywhere.</li>
+</ol>
+<p>The collab room works the same on the phone: conversations, approvals, attachments (large files upload in parts, up to 1 GB per file) and PC file search.</p>
+<h3>Getting PC files onto the phone</h3>
+<ul>
+  <li>Open a file such as a PDF, APK, zip, docx, hwp, mp4 or mp3 in the phone app's file tab to see the <span class="ui">휴대폰에 저장</span> (Save to phone) button.</li>
+  <li>Pick a folder once (for example Download); later saves go straight there. <span class="ui">저장 폴더 바꾸기</span> (Change folder) changes it, and <span class="ui">공유</span> (Share) passes the file to another app.</li>
+  <li>Large files show progress while downloading. If you send the app to the background, the download resumes where it stopped when you come back.</li>
+</ul>
+<div class="box warn"><b class="t">If an APK install shows a "harmful app" warning</b>Google Play Protect often shows this for apps from outside the store, especially apps that use accessibility or screen-capture permissions. For an app you built yourself, choose to install without scanning. Do not turn Play Protect off.</div>
+
+<h2><span class="num">9</span>Saving usage</h2>
+<p>Agents reread the whole conversation every time, so the longer a conversation gets, the more each answer costs.</p>
+<ul>
+  <li><b>Auto-compact at 200k tokens</b>: the first time the collab room opens in a project, the kit creates <code>.claude\settings.json</code> (<code>autoCompactWindow: 200000</code>) there, so the conversation compacts automatically at 200k tokens. Projects that already have this file are left alone.</li>
+  <li><b>Start fresh after a big task</b>: when the topic changes, a new workspace or a new agent is cheaper. For a run of small tasks, use <code>/compact</code> now and then.</li>
+  <li><b>Resuming after a long break</b>: after more than an hour idle, or after switching models, the next answer rereads the whole conversation from scratch and costs much more.</li>
+  <li><b>Models</b>: Opus or Sonnet is enough for everyday work. Fable needs separate <b>usage credits</b> rather than plan usage; without credits you get "Usage credits are required".</li>
+  <li><b>"Session cost $"</b>: the session cost in Paseo's usage panel is an <b>estimate</b> of what the same usage would cost on the API. It is not a charge. With Extra usage turned off in claude.ai settings, nothing is billed beyond your plan.</li>
+  <li>Remaining usage is under Settings → your host → Usage in Paseo.</li>
+</ul>
+
+<h2><span class="num">10</span>Updates and reinstalling</h2>
+<ul>
+  <li><b>After Paseo updates itself</b>, run <code>Install.cmd</code> once more. It restores the shortcuts and refreshes the settings. Conversations and data stay.</li>
+  <li>This kit was tested with Paseo <b>0.20.2</b>. If the collab room misbehaves after a big update, please report it in the GitHub repository's Issues.</li>
+  <li><b>Turning Codex on or off</b>: run <code>Install.cmd</code> again and answer the question, or open <code>collab.json</code> in the install folder with Notepad, set <code>"codex": true</code> or <code>false</code>, and reopen Paseo.</li>
+  <li>If Paseo is running when you reinstall, the installer asks you to close it. Do this when no agent is working.</li>
+</ul>
+
+<h2><span class="num">11</span>Troubleshooting</h2>
+<table>
+  <tr><th style="width:34%">Problem</th><th>Fix</th></tr>
+  <tr><td>Claude Code (claude.exe) not found</td><td>Open the Code tab in the Claude desktop app once, then run it again.</td></tr>
+  <tr><td>Agents report <code>Failed to authenticate</code> or an expired OAuth token</td><td>Run <code>Claude-Login.cmd</code> in the install folder and sign in again. Enter your password in the browser yourself.</td></tr>
+  <tr><td>No agents appear in the collab room</td><td>Press <span class="ui">에이전트 준비</span> (Prepare agents) at the top again. If that fails, the reason is in <code>home\new-collab.log</code> in the install folder.</td></tr>
+  <tr><td>Codex is on but fails</td><td>Check that the Codex app is signed in. If you will not use it, set <code>collab.json</code> to <code>false</code>.</td></tr>
+  <tr><td>Paseo does not open / port 6769 in use</td><td>Another Paseo may already be running. Quit Paseo from the system tray and open it again.</td></tr>
+  <tr><td>A document link says "Access outside of workspace is not allowed"</td><td>The path is outside the project folder or starts with a drive. The peer rules ask for relative paths; if it still happens, ask the agent to relink with a relative path.</td></tr>
+  <tr><td>A PDF stays at "converting PDF to images"</td><td>Close the file tab and open it again. The first time takes a few seconds to tens of seconds, depending on the page count.</td></tr>
+  <tr><td>Choosing Fable gives an error</td><td>See "Models" in Section 9. It needs usage credits.</td></tr>
+</table>
+
+<h2><span class="num">12</span>Uninstall</h2>
+<ol class="steps">
+  <li>Remove <b>Paseo</b> in Windows <span class="ui">Settings → Apps → Installed apps</span>.</li>
+  <li>Delete the install folder (for example <code>D:\Apps\Paseo-Collab</code>). This also deletes the conversations, so move anything you need first.</li>
+  <li>Delete the <b>Paseo Collab</b> shortcuts on the desktop and in the Start menu.</li>
+</ol>
+
+<div class="box ok"><b class="t">Privacy</b>This kit contains no account, conversation or device information of its author. The installer only checks whether a Codex sign-in file exists and does not read it. Paseo is downloaded from its official release and checked against the official file before it is installed.</div>
+
+<footer>Paseo Collab Kit · Paseo is an open-source app by getpaseo; this kit adds settings and a plugin on top of it. Not affiliated with Paseo, Anthropic or OpenAI.</footer>
+</body>
+</html>
