@@ -65,7 +65,7 @@
   <h1>Paseo Collab 사용설명서</h1>
   <p>Claude(와 Codex)를 한 화면에서 부리는 Paseo 설정 키트</p>
   <p class="muted" style="color:#d5dbff">Paseo 0.20.2 기준 · Windows 10/11 64비트</p>
-  <div class="tags"><span>협업방</span><span>자동 짝 짓기</span><span>협업 규칙</span><span>사용량 절약</span><span>PDF 보기</span><span>Enter 전송</span><span>휴대폰 저장</span></div>
+  <div class="tags"><span>협업방</span><span>자동 짝 짓기</span><span>협업 규칙</span><span>사용량 절약</span><span>PDF 보기</span><span>Enter 전송</span><span>휴대폰 저장</span><span>정리·인수인계</span></div>
 </div>
 
 <ol class="toc">
@@ -182,6 +182,9 @@
   <tr><td>메시지 보내기</td><td>(PC) <span class="key">Enter</span>로 보내고 <span class="key">Shift</span>+<span class="key">Enter</span>로 줄을 바꿉니다(Claude·Codex 창과 같음). 한글 입력 중의 <span class="key">Enter</span>는 글자를 마무리할 뿐 보내지 않습니다. 파일 링크를 <b>우클릭</b>하면 Paseo 자체 메뉴(파일 열기, Explorer에서 보기, 경로 복사 등, Paseo 0.18.2 이상)가 나옵니다.</td></tr>
   <tr><td>인수인계</td><td>위쪽 <span class="ui">인수인계</span>를 누르면 고른 에이전트가 이 협업방에서 한 일을 인수인계 문서로 남깁니다(한도 사용). 세션과 협업방은 그대로 남습니다.</td></tr>
   <tr><td>정리</td><td>위쪽 <span class="ui">정리</span>를 누르면 고른 에이전트를 Paseo 목록에서 지웁니다. Claude·Codex의 원본 대화는 PC에 남아 각 앱에서 이어 쓸 수 있습니다. <span class="ui">인수인계 작성 후 정리</span>를 고르면 에이전트들이 한 일을 문서로 남긴 뒤 정리됩니다(한도 사용). 정리 뒤에는 <span class="ui">에이전트 준비</span>를 눌러야 다시 시작됩니다. 에이전트가 모두 빠진 워크스페이스는 보관되어 사이드바에서 사라집니다.</td></tr>
+  <tr><td>정리·인수인계 진행 중</td><td>위쪽에 진행 상황과 <span class="ui">정리 취소</span>(인수인계만 쓸 때는 <span class="ui">작성 취소</span>)가 보입니다. 한도가 다 되거나 Paseo를 껐다 켜도, 다시 켜면 멈춘 곳부터 이어서 진행합니다. 문서 저장 위치는 창에서 바꿀 수 있습니다.</td></tr>
+  <tr><td>작성된 인수인계로 정리</td><td>중간에 멈춘 정리에서 문서가 이미 만들어졌다면, 정리 창에 그 문서가 표시됩니다. 고르면 한도를 다시 쓰지 않고 바로 정리합니다.</td></tr>
+  <tr><td>세션 표시</td><td>정리 창에 <b>가져옴</b>(Paseo 밖에서 만든 세션을 가져온 것)과 <b>앱에서 이어 씀</b>(나중에 Claude·Codex 앱에서 이어 쓴 것)이 표시됩니다. <b>가져옴</b>은 위쪽 이름 옆에도 붙습니다. PC의 대화 기록 파일만 읽으며 한도를 쓰지 않습니다.</td></tr>
   <tr><td>에이전트가 빠졌을 때</td><td>위쪽의 <span class="ui">에이전트 준비</span> 또는 <span class="ui">빠진 에이전트 추가</span>를 누릅니다.</td></tr>
 </table>
 <div class="box tip"><b class="t">평소에는 닫아 두고 필요할 때 여세요</b>에이전트 탭을 닫아도(보관) 협업방 기록은 남습니다. 필요할 때 협업방을 다시 열고 메시지를 보내면 됩니다. 켜 둔 에이전트가 많을수록 로그인 갱신 같은 문제가 생기기 쉽습니다.</div>
@@ -226,7 +229,7 @@
 <h2><span class="num">10</span>업데이트와 다시 설치</h2>
 <ul>
   <li><b>Paseo가 스스로 업데이트한 뒤</b>에는 <code>Install.cmd</code>를 한 번 더 실행하세요. 바로 가기를 다시 맞추고 설정을 새로 고칩니다. 대화 기록과 데이터는 그대로입니다.</li>
-  <li>이 키트는 Paseo <b>0.20.2</b>에서 시험했습니다. 큰 업데이트 뒤 협업방이 이상하면 GitHub 저장소의 Issues에 알려 주세요.</li>
+  <li>이 키트는 Paseo <b>0.20.2</b>에서 시험했습니다. 큰 업데이트 뒤 협업방이 이상하면 GitHub 저장소(<code>https://github.com/asdf12128-lab/paseo-collab-kit</code>)의 Issues에 알려 주세요. 최신 키트도 그 저장소에서 받을 수 있습니다.</li>
   <li><b>Codex 켜기·끄기</b>: <code>Install.cmd</code>를 다시 실행해 질문에 답하거나, 설치 폴더의 <code>collab.json</code>을 메모장으로 열어 <code>"codex": true</code> 또는 <code>false</code>로 바꾼 뒤 Paseo를 다시 엽니다.</li>
   <li>다시 설치할 때 Paseo가 켜져 있으면 닫으라고 안내합니다. 작업 중인 에이전트가 없을 때 진행하세요.</li>
 </ul>

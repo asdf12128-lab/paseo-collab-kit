@@ -65,7 +65,7 @@
   <h1>Paseo Collab User Guide</h1>
   <p>A Paseo setup kit for running Claude (and Codex) side by side in one panel</p>
   <p class="muted" style="color:#d5dbff">Paseo 0.20.2 · Windows 10/11 64-bit</p>
-  <div class="tags"><span>Collab room</span><span>Auto pairing</span><span>Peer rules</span><span>Usage savings</span><span>PDF viewer</span><span>Enter to send</span><span>Save to phone</span></div>
+  <div class="tags"><span>Collab room</span><span>Auto pairing</span><span>Peer rules</span><span>Usage savings</span><span>PDF viewer</span><span>Enter to send</span><span>Save to phone</span><span>Cleanup and handoff</span></div>
 </div>
 
 <div class="box tip"><b class="t">About the language</b>The installer prompts and the collab room's buttons are in Korean. This guide gives each Korean label with its meaning, for example <span class="ui">전체 보기</span> (Show all).</div>
@@ -184,6 +184,9 @@
   <tr><td>Sending messages</td><td>(PC) <span class="key">Enter</span> sends and <span class="key">Shift</span>+<span class="key">Enter</span> adds a line, as in the Claude and Codex apps. While composing Korean, <span class="key">Enter</span> only finishes the character. <b>Right-click</b> a file link for Paseo's own menu (open file, show in Explorer, copy path; Paseo 0.18.2 or later).</td></tr>
   <tr><td>Handoff</td><td><span class="ui">인수인계</span> (Handoff) at the top has the chosen agents write a handoff document about what they did in this room (uses your plan's usage). The sessions and the room stay as they are.</td></tr>
   <tr><td>Clean up</td><td><span class="ui">정리</span> (Clean up) at the top removes the chosen agents from Paseo's list. The original Claude and Codex conversations stay on the PC, and each app can continue them. <span class="ui">인수인계 작성 후 정리</span> (write a handoff, then clean up) has the agents document their work first (uses your plan's usage). After cleanup, press <span class="ui">에이전트 준비</span> (Prepare agents) to start again. A workspace left with no agents is archived and disappears from the sidebar.</td></tr>
+  <tr><td>While cleanup or handoff runs</td><td>The top bar shows its progress and <span class="ui">정리 취소</span> (Cancel cleanup), or <span class="ui">작성 취소</span> (Cancel writing) for a handoff. If your usage runs out or Paseo is closed, it continues from where it stopped the next time Paseo runs. You can change where the document is saved in the dialog.</td></tr>
+  <tr><td>Clean up with a written handoff</td><td>If an interrupted cleanup already produced its document, the cleanup dialog lists it. Choose it to clean up right away without spending usage again.</td></tr>
+  <tr><td>Session badges</td><td>The cleanup dialog marks sessions as <b>가져옴</b> (imported from outside Paseo) or <b>앱에서 이어 씀</b> (later continued in the Claude or Codex app); <b>가져옴</b> also shows next to the name in the top bar. Read from the transcript files on the PC only; no usage.</td></tr>
   <tr><td>When an agent is missing</td><td>Press <span class="ui">에이전트 준비</span> (Prepare agents) or <span class="ui">빠진 에이전트 추가</span> (Add missing agent) at the top.</td></tr>
 </table>
 <div class="box tip"><b class="t">Keep agent tabs closed until you need them</b>Closing an agent tab (archiving it) keeps the collab room's history. Reopen the room and send a message when you need it. The more agents you keep open, the more likely sign-in refresh problems become.</div>
@@ -228,7 +231,7 @@
 <h2><span class="num">10</span>Updates and reinstalling</h2>
 <ul>
   <li><b>After Paseo updates itself</b>, run <code>Install.cmd</code> once more. It restores the shortcuts and refreshes the settings. Conversations and data stay.</li>
-  <li>This kit was tested with Paseo <b>0.20.2</b>. If the collab room misbehaves after a big update, please report it in the GitHub repository's Issues.</li>
+  <li>This kit was tested with Paseo <b>0.20.2</b>. If the collab room misbehaves after a big update, please report it in the Issues of <code>https://github.com/asdf12128-lab/paseo-collab-kit</code>, where the latest kit is also available.</li>
   <li><b>Turning Codex on or off</b>: run <code>Install.cmd</code> again and answer the question, or open <code>collab.json</code> in the install folder with Notepad, set <code>"codex": true</code> or <code>false</code>, and reopen Paseo.</li>
   <li>If Paseo is running when you reinstall, the installer asks you to close it. Do this when no agent is working.</li>
 </ul>
