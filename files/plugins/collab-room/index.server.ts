@@ -1,10 +1,13 @@
 import type { PluginServerContext } from "@getpaseo/plugin/server";
+import { handleBranchStart, handleBranchState } from "./server/branch";
 import { handleCleanupCancel, handleCleanupStart, handleCleanupState, handleSessionOrigins } from "./server/cleanup";
 import { handleRenewClaudeLogin } from "./server/claude-login";
 import { handleReadFileChunk, handleReadImage, handleSaveUpload, handleSearchFiles, handleUploadPart } from "./server/files";
 import { handleRenderPdf } from "./server/pdf";
 import { handleCollabSettings, handleStartCollab } from "./server/start-collab";
 import {
+  branchStart,
+  branchState,
   cleanupCancel,
   cleanupStart,
   cleanupState,
@@ -34,5 +37,7 @@ export default function contribute(server: PluginServerContext) {
   server.handle(cleanupStart, handleCleanupStart);
   server.handle(cleanupState, handleCleanupState);
   server.handle(cleanupCancel, handleCleanupCancel);
+  server.handle(branchStart, handleBranchStart);
+  server.handle(branchState, handleBranchState);
   return () => {};
 }

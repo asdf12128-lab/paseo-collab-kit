@@ -155,3 +155,25 @@ export const cleanupCancel = defineRpc({
   input: z.object({ jobId: z.string() }),
   output: z.object({ cancelled: z.boolean() }),
 });
+
+// "분기": copies both peers' sessions (native Claude/Codex fork) into a new collab room.
+const branchJob = z
+  .object({
+    id: z.string(),
+    state: z.enum(["running", "done", "failed"]),
+    message: z.string(),
+    workspaceId: z.string().nullable(),
+  })
+  .nullable();
+
+export const branchStart = defineRpc({
+  name: "room.branch-start",
+  input: z.object({ workspaceId: z.string(), claudeId: z.string().optional(), codexId: z.string().optional() }),
+  output: z.object({ started: z.boolean(), reason: z.string().optional(), job: branchJob }),
+});
+
+export const branchState = defineRpc({
+  name: "room.branch-state",
+  input: z.object({ workspaceId: z.string() }),
+  output: z.object({ job: branchJob }),
+});

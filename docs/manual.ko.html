@@ -64,7 +64,7 @@
 <div class="cover">
   <h1>Paseo Collab 사용설명서</h1>
   <p>Claude(와 Codex)를 한 화면에서 부리는 Paseo 설정 키트</p>
-  <p class="muted" style="color:#d5dbff">Paseo 0.20.2 기준 · Windows 10/11 64비트</p>
+  <p class="muted" style="color:#d5dbff">Paseo 0.20.3 기준 · Windows 10/11 64비트</p>
   <div class="tags"><span>협업방</span><span>자동 짝 짓기</span><span>협업 규칙</span><span>사용량 절약</span><span>PDF 보기</span><span>Enter 전송</span><span>휴대폰 저장</span><span>정리·인수인계</span></div>
 </div>
 
@@ -151,7 +151,7 @@
 <ul>
   <li>에이전트 탭을 닫으면 지워지지 않고 <b>보관</b>됩니다. 왼쪽 <span class="ui">기록</span>에서 "보관됨" 표시와 함께 다시 볼 수 있습니다.</li>
   <li>보관된 에이전트에 메시지를 보내면 다시 살아납니다. 협업방은 보관된 에이전트의 대화도 계속 보여 줍니다.</li>
-  <li>대화 중간에서 갈라 새 대화를 시작하려면 메시지의 <span class="ui">여기에서 채팅 분기</span>를 누릅니다. 앞 대화를 글로 요약해 붙여 넣은 새 대화가 시작됩니다.</li>
+  <li>대화 중간에서 갈라 새 대화를 시작하려면 메시지의 <span class="ui">여기에서 채팅 분기</span>를 누릅니다. 앞 대화 기록을 글로 옮겨 붙인 새 대화가 시작됩니다. 대화가 아주 길면 앞부분은 생략됩니다. 협업방의 두 에이전트를 함께 갈라 쓰려면 협업방의 <span class="ui">분기</span>를 쓰세요.</li>
 </ul>
 <h3>자주 쓰는 명령</h3>
 <p>Claude 에이전트 입력창에서 <code>/compact</code>는 대화를 지금 압축하고, <code>/context</code>는 대화가 얼마나 찼는지 보여 줍니다.</p>
@@ -184,6 +184,7 @@
   <tr><td>정리</td><td>위쪽 <span class="ui">정리</span>를 누르면 고른 에이전트를 Paseo 목록에서 지웁니다. Claude·Codex의 원본 대화는 PC에 남아 각 앱에서 이어 쓸 수 있습니다. <span class="ui">인수인계 작성 후 정리</span>를 고르면 에이전트들이 한 일을 문서로 남긴 뒤 정리됩니다(한도 사용). 정리 뒤에는 <span class="ui">에이전트 준비</span>를 눌러야 다시 시작됩니다. 에이전트가 모두 빠진 워크스페이스는 보관되어 사이드바에서 사라집니다.</td></tr>
   <tr><td>정리·인수인계 진행 중</td><td>위쪽에 진행 상황과 <span class="ui">정리 취소</span>(인수인계만 쓸 때는 <span class="ui">작성 취소</span>)가 보입니다. 한도가 다 되거나 Paseo를 껐다 켜도, 다시 켜면 멈춘 곳부터 이어서 진행합니다. 문서 저장 위치는 창에서 바꿀 수 있습니다.</td></tr>
   <tr><td>작성된 인수인계로 정리</td><td>중간에 멈춘 정리에서 문서가 이미 만들어졌다면, 정리 창에 그 문서가 표시됩니다. 고르면 한도를 다시 쓰지 않고 바로 정리합니다.</td></tr>
+  <tr><td>분기</td><td>위쪽 <span class="ui">분기</span>를 누르면 두 에이전트의 대화를 원본 그대로 복제해 새 협업방(이름 끝에 <b>· 분기</b>)을 만듭니다. 원래 방은 그대로 남아 두 방에서 따로 이어 갈 수 있습니다. 두 에이전트가 모두 쉬고 있을 때만 되며, 프로젝트 폴더는 두 방이 함께 씁니다(파일은 복제되지 않습니다). 복제 자체는 한도를 쓰지 않고, 새 방의 에이전트에게 바뀐 상대를 알리는 짧은 메시지를 한 번씩 보낼 때 지난 대화를 다시 읽느라 사용량이 조금 듭니다.</td></tr>
   <tr><td>세션 표시</td><td>정리 창에 <b>가져옴</b>(Paseo 밖에서 만든 세션을 가져온 것)과 <b>앱에서 이어 씀</b>(나중에 Claude·Codex 앱에서 이어 쓴 것)이 표시됩니다. <b>가져옴</b>은 위쪽 이름 옆에도 붙습니다. PC의 대화 기록 파일만 읽으며 한도를 쓰지 않습니다.</td></tr>
   <tr><td>에이전트가 빠졌을 때</td><td>위쪽의 <span class="ui">에이전트 준비</span> 또는 <span class="ui">빠진 에이전트 추가</span>를 누릅니다.</td></tr>
 </table>
@@ -229,7 +230,7 @@
 <h2><span class="num">10</span>업데이트와 다시 설치</h2>
 <ul>
   <li><b>Paseo가 스스로 업데이트한 뒤</b>에는 <code>Install.cmd</code>를 한 번 더 실행하세요. 바로 가기를 다시 맞추고 설정을 새로 고칩니다. 대화 기록과 데이터는 그대로입니다.</li>
-  <li>이 키트는 Paseo <b>0.20.2</b>에서 시험했습니다. 큰 업데이트 뒤 협업방이 이상하면 GitHub 저장소(<code>https://github.com/asdf12128-lab/paseo-collab-kit</code>)의 Issues에 알려 주세요. 최신 키트도 그 저장소에서 받을 수 있습니다.</li>
+  <li>이 키트는 Paseo <b>0.20.3</b>에서 시험했습니다. 큰 업데이트 뒤 협업방이 이상하면 GitHub 저장소(<code>https://github.com/asdf12128-lab/paseo-collab-kit</code>)의 Issues에 알려 주세요. 최신 키트도 그 저장소에서 받을 수 있습니다.</li>
   <li><b>Codex 켜기·끄기</b>: <code>Install.cmd</code>를 다시 실행해 질문에 답하거나, 설치 폴더의 <code>collab.json</code>을 메모장으로 열어 <code>"codex": true</code> 또는 <code>false</code>로 바꾼 뒤 Paseo를 다시 엽니다.</li>
   <li>다시 설치할 때 Paseo가 켜져 있으면 닫으라고 안내합니다. 작업 중인 에이전트가 없을 때 진행하세요.</li>
 </ul>

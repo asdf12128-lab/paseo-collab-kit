@@ -4,6 +4,8 @@ import { Icon, Markdown, Modal, ScrollView, TextInput, useToast } from "@getpase
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Image, Keyboard, Platform, Pressable, Text, View } from "react-native";
 import {
+  branchStart,
+  branchState,
   cleanupCancel,
   cleanupStart,
   cleanupState,
@@ -1082,7 +1084,116 @@ function CleanupModal({
   );
 }
 
-export function CollabRoom({ theme, layout, workspaceId }: PluginWorkspacePanelProps) {
+type BranchJob = { id: string; state: "running" | "done" | "failed"; message: string; workspaceId: string | null };
+const BRANCH_POLL_MS = 1500;
+
+// "분기": copies both peers' sessions into a new collab room. The original room stays as it is.
+function BranchModal({
+  workspaceId,
+  members,
+  styles,
+  theme,
+  openWorkspace,
+  onClose,
+}: {
+  workspaceId: string;
+  members: Member[];
+  styles: Styles;
+  theme: PluginTheme;
+  openWorkspace: ((workspaceId: string) => void) | null;
+  onClose: () => void;
+}) {
+  const begin = useRpc(branchStart);
+  const read = useRpc(branchState);
+  const toast = useToast();
+  const [job, setJob] = useState<BranchJob | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    let active = true;
+    read({ workspaceId })
+      .then((value) => active && setJob(value.job))
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [read, workspaceId]);
+  const running = job?.state === "running";
+  useEffect(() => {
+    if (!running) return;
+    const timer = setInterval(() => {
+      read({ workspaceId })
+        .then((value) => setJob(value.job))
+        .catch(() => undefined);
+    }, BRANCH_POLL_MS);
+    return () => clearInterval(timer);
+  }, [read, running, workspaceId]);
+  const working = members.filter((member) => !member.archived && member.status !== "idle" && member.status !== "closed");
+  const claude = members.find((member) => member.provider.startsWith("claude"));
+  const codex = members.find((member) => member.provider.startsWith("codex"));
+  const run = () => {
+    setBusy(true);
+    begin({ workspaceId, ...(claude ? { claudeId: claude.id } : {}), ...(codex ? { codexId: codex.id } : {}) })
+      .then((result) => {
+        if (!result.started) toast.error(result.reason ?? "분기를 시작하지 못했습니다.");
+        else setJob(result.job);
+        return undefined;
+      })
+      .catch((error: unknown) => toast.error(String(error)))
+      .finally(() => setBusy(false));
+  };
+  const done = job?.state === "done" && job.workspaceId ? job.workspaceId : null;
+  const blocked = busy || running || Boolean(working.length) || !members.length;
+  return (
+    <Modal open onOpenChange={(open) => !open && onClose()} title="협업방 분기">
+      <Modal.Content>
+        <View style={styles.modalBody}>
+          <Text style={styles.text}>
+            지금까지의 대화를 그대로 복제한 두 에이전트로 새 협업방을 만듭니다. 이 협업방은 그대로 남아, 두 방에서 따로 이어 갈 수 있습니다.
+          </Text>
+          <Text style={styles.meta}>
+            · 복제 자체는 한도를 쓰지 않습니다. 새 방의 두 에이전트에게 바뀐 상대를 알리는 짧은 메시지를 한 번씩 보내며, 이때 지난 대화를 다시 읽느라 사용량이 조금 듭니다.
+          </Text>
+          <Text style={styles.meta}>· 프로젝트 폴더는 두 방이 함께 씁니다. 대화만 복제되고 파일은 복제되지 않습니다.</Text>
+          <Text style={styles.meta}>· 두 에이전트가 모두 쉬고 있을 때만 분기할 수 있습니다.</Text>
+          {working.length && !running ? (
+            <Text style={[styles.meta, { color: theme.colors.statusWarning }]}>{`${working.map((member) => member.title).join(", ")}가 일하는 중입니다. 끝난 뒤에 분기하세요.`}</Text>
+          ) : null}
+          {job && job.state !== "done" ? (
+            <Text style={[styles.meta, job.state === "failed" ? { color: theme.colors.statusWarning } : null]}>{job.message}</Text>
+          ) : null}
+          {done ? (
+            <>
+              <Text style={styles.text}>{job?.message}</Text>
+              {openWorkspace ? (
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => {
+                    openWorkspace(done);
+                    onClose();
+                  }}
+                  style={styles.button}
+                >
+                  <Text style={styles.text}>새 협업방 열기</Text>
+                </Pressable>
+              ) : (
+                <Text style={styles.meta}>사이드바에서 이름 끝에 · 분기가 붙은 작업 공간을 여세요.</Text>
+              )}
+            </>
+          ) : null}
+          {/* Always offered: the room may be branched again later, from where its conversation is then. */}
+          <Pressable accessibilityRole="button" disabled={blocked} onPress={run} style={[styles.button, styles.buttonPrimary, blocked ? { opacity: 0.5 } : null]}>
+            <Text style={styles.buttonPrimaryText}>{running ? "분기하는 중..." : done ? "지금 시점에서 다시 분기" : "분기"}</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" onPress={onClose} style={styles.button}>
+            <Text style={styles.text}>{running ? "닫기 (분기는 계속됩니다)" : "닫기"}</Text>
+          </Pressable>
+        </View>
+      </Modal.Content>
+    </Modal>
+  );
+}
+
+export function CollabRoom({ theme, layout, workspaceId, navigation }: PluginWorkspacePanelProps) {
   const paseo = usePaseo();
   const toast = useToast();
   const sendPart = useRpc(uploadPart);
@@ -1146,6 +1257,7 @@ export function CollabRoom({ theme, layout, workspaceId }: PluginWorkspacePanelP
     leftovers?: { marker: string; file: string }[];
   } | null>(null);
   const [cleaning, setCleaning] = useState<"cleanup" | "handoff" | null>(null);
+  const [branching, setBranching] = useState(false);
   const jobActive = cleanup?.job?.state === "writing" || cleanup?.job?.state === "deleting";
   const watching = useRef(new Set<string>());
   const refreshCleanup = useCallback(
@@ -1462,6 +1574,9 @@ export function CollabRoom({ theme, layout, workspaceId }: PluginWorkspacePanelP
             <Pressable accessibilityRole="button" onPress={() => setCleaning("cleanup")} style={styles.chip}>
               <Text style={styles.chipText}>정리</Text>
             </Pressable>
+            <Pressable accessibilityRole="button" onPress={() => setBranching(true)} style={styles.chip}>
+              <Text style={styles.chipText}>분기</Text>
+            </Pressable>
           </>
         ) : null}
         <Pressable
@@ -1609,6 +1724,16 @@ export function CollabRoom({ theme, layout, workspaceId }: PluginWorkspacePanelP
             }));
           }}
           onClose={() => setCleaning(null)}
+        />
+      ) : null}
+      {branching ? (
+        <BranchModal
+          workspaceId={workspaceId}
+          members={members}
+          styles={styles}
+          theme={theme}
+          openWorkspace={navigation?.openWorkspace ? (id) => navigation.openWorkspace({ workspaceId: id }) : null}
+          onClose={() => setBranching(false)}
         />
       ) : null}
       {searching ? (

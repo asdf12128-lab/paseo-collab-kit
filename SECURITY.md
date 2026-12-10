@@ -5,7 +5,7 @@
 `files/launcher/auto-approve-messages.mjs` runs in the background while Paseo is open. It approves exactly one kind of permission request:
 
 - Claude Code: the tool `mcp__paseo__send_agent_prompt` (one agent sending a message to another).
-- Codex: the MCP elicitation `Allow the paseo MCP server to run tool "send_agent_prompt"?`.
+- Codex: the MCP elicitation `Allow the paseo MCP server to run tool "send_agent_prompt"?` (named `paseo.send_agent_prompt` from Paseo 0.20.3 on; the server and tool are checked).
 
 Every other request (file edits, shell commands, network access, any other tool) is left for you to answer in Paseo. The check is an exact match on the tool name or prompt text (`isPeerMessage` in the script).
 
@@ -28,6 +28,7 @@ To turn it off, stop the process; Paseo then asks you for each message again. Wh
 - Cleanup removes agents with Paseo's own CLI (`paseo delete`). It never deletes Claude Code or Codex transcripts.
 - When cleanup leaves a workspace with no agents, it archives that workspace (`paseo workspace archive`) to hide it; Paseo has no workspace delete.
 - Handoff documents are written by the agents into the folder you choose in the dialog.
+- Branch copies sessions with the official fork features (the Claude Agent SDK bundled with Paseo, and a short-lived `codex app-server` for `thread/fork`), writing the copies next to the originals, then imports them into a new workspace with Paseo's own client on the local daemon. No model is called for the copy. If a branch fails, Codex copies are archived (restorable in the Codex app) and any leftover Claude copy is named in the error.
 
 ## Reporting a problem
 

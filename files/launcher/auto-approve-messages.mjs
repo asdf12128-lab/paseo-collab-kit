@@ -20,10 +20,18 @@ const GIVE_UP_AFTER_UNREACHABLE_MS = 120_000;
 const SINGLE_INSTANCE_PORT = 6770;
 
 const CLAUDE_MESSAGE_TOOL = "mcp__paseo__send_agent_prompt";
+const CODEX_MESSAGE_NAME = "paseo.send_agent_prompt";
 const CODEX_MESSAGE_PROMPT = 'Allow the paseo MCP server to run tool "send_agent_prompt"?';
 
 function isPeerMessage(permission) {
   if (permission.name === CLAUDE_MESSAGE_TOOL) return true;
+  // Paseo 0.20.3+ names Codex MCP approvals "<server>.<tool>" and adds the parsed server and tool;
+  // the `permit ls` rows of the CLI fallback may carry only the name and the prompt text.
+  if (permission.name === CODEX_MESSAGE_NAME) {
+    const mcp = permission.mcp;
+    if (mcp) return mcp.server === "paseo" && mcp.tool === "send_agent_prompt";
+    return permission.description === CODEX_MESSAGE_PROMPT;
+  }
   return permission.name === "CodexMcpElicitation" && permission.description === CODEX_MESSAGE_PROMPT;
 }
 

@@ -4,7 +4,7 @@ English | [한국어](README.ko.md)
 
 A Windows setup for [Paseo](https://github.com/getpaseo/paseo) that pairs one Claude Code agent with one Codex agent in the same project and shows both conversations in one panel, the **collab room**. You talk to both, and they talk to each other through Paseo's own messaging tool.
 
-It is a personal project, tested on one Windows 11 PC with Paseo 0.20.2. The user interface is in Korean.
+It is a personal project, tested on one Windows 11 PC with Paseo 0.20.3. The user interface is in Korean.
 
 ## What you get
 
@@ -14,6 +14,7 @@ It is a personal project, tested on one Windows 11 PC with Paseo 0.20.2. The use
 - **Attachments, PC and phone.** File picker, drag and drop and paste on the PC. On Android (Paseo mobile app): the system file picker, chunked uploads up to 1 GB per file, search and attach files from the PC, and save files to the phone with resume after the app is backgrounded.
 - **Cleanup (정리).** Removes chosen agents from Paseo's list. The Claude Code and Codex transcripts stay on disk, so each app can continue them. Optionally the agents first write a handoff document about what they did in the room. Cleanup survives a restart and resumes where it stopped.
 - **Handoff only (인수인계).** The agents write the handoff document and stay as they are.
+- **Branch (분기).** Copies both agents' sessions with Claude Code's and Codex's own fork features into a new collab room, so the two rooms can go on separately. Copying calls no model; each copy gets one short note naming its new peer. The project folder is shared, not copied.
 - **Session badges.** "가져옴" marks an imported session, "앱에서 이어 씀" marks one later continued in the Claude or Codex app. Read from local transcript files only; no tokens.
 - **PDF viewer.** Shows PDFs, which Paseo lists only as binary files, as page images on the PC and the phone.
 - **Launcher.** `Paseo-Collab.exe` starts Paseo with this install's own data folder and the current Claude and Codex CLIs on `PATH` (their folders change on every app update).

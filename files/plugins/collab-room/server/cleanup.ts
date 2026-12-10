@@ -21,7 +21,7 @@ const home = () => {
 
 // ---------- Paseo agent records ----------
 
-interface AgentRecord {
+export interface AgentRecord {
   id: string;
   provider: string;
   title?: string | null;
@@ -36,7 +36,7 @@ interface AgentRecord {
 // Paseo agent ids are UUIDs; anything else never reaches the CLI.
 const AGENT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-async function readAgentRecord(id: string): Promise<AgentRecord | null> {
+export async function readAgentRecord(id: string): Promise<AgentRecord | null> {
   if (!AGENT_ID.test(id)) return null;
   const root = path.join(home(), "agents");
   // Paseo keeps records as agents/<id>.json or agents/<project>/<id>.json.
@@ -74,7 +74,7 @@ async function findClaudeTranscript(sessionId: string): Promise<string | null> {
   return null;
 }
 
-async function findCodexTranscript(sessionId: string): Promise<string | null> {
+export async function findCodexTranscript(sessionId: string): Promise<string | null> {
   // Codex moves archived threads to archived_sessions (flat).
   const archived = path.join(codexRoot(), "archived_sessions");
   const hit = (await readdir(archived).catch(() => [] as string[])).find((entry) => entry.includes(sessionId));
@@ -94,7 +94,7 @@ async function findCodexTranscript(sessionId: string): Promise<string | null> {
   return null;
 }
 
-async function findTranscript(record: AgentRecord): Promise<string | null> {
+export async function findTranscript(record: AgentRecord): Promise<string | null> {
   const sessionId = record.persistence?.sessionId;
   if (!sessionId) return null;
   const cached = transcriptCache.get(sessionId);
@@ -315,7 +315,7 @@ class CliError extends Error {
 
 // The daemon runs on Paseo.exe's Node; run the bundled CLI the way resources\bin\paseo.cmd does, with
 // arguments as a list and no shell in between.
-function paseo(args: string[]): Promise<string> {
+export function paseo(args: string[]): Promise<string> {
   const resources = path.join(path.dirname(process.execPath), "resources");
   const runner = path.join(resources, "app.asar.unpacked", "dist", "daemon", "node-entrypoint-runner.js");
   const cli = path.join(resources, "app.asar", "node_modules", "@getpaseo", "cli", "dist", "index.js");
@@ -333,7 +333,7 @@ function paseo(args: string[]): Promise<string> {
 }
 
 /** The agent's status, or null when Paseo cannot say (treated as "not known to be idle"). */
-async function agentStatus(id: string): Promise<string | null> {
+export async function agentStatus(id: string): Promise<string | null> {
   try {
     const value = JSON.parse(await paseo(["inspect", id, "--json"])) as Record<string, unknown>;
     const status = String(value.status ?? value.Status ?? "").toLowerCase();
