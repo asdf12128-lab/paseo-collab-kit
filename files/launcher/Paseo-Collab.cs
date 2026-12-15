@@ -1,5 +1,6 @@
 ﻿// Opens the official Paseo desktop app with this install's own data folder, and with the current
 // Claude CLI (and the Codex CLI, when installed) on PATH. Their folders change on every app update.
+// Build with CliLocator.cs; the shims folder holds codex.exe / claude.exe built from CliShim.cs.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -9,71 +10,6 @@ using System.Windows.Forms;
 
 static class PaseoCollab
 {
-    static IEnumerable<string> Expand(string baseDir, params string[] parts)
-    {
-        IEnumerable<string> current = new[] { baseDir };
-        for (int i = 0; i < parts.Length; i++)
-        {
-            string part = parts[i];
-            bool isLast = i == parts.Length - 1;
-            current = current.SelectMany(dir =>
-            {
-                try
-                {
-                    if (!Directory.Exists(dir)) return Enumerable.Empty<string>();
-                    return isLast ? Directory.GetFiles(dir, part) : Directory.GetDirectories(dir, part);
-                }
-                catch (IOException) { return Enumerable.Empty<string>(); }
-                catch (UnauthorizedAccessException) { return Enumerable.Empty<string>(); }
-            }).ToList();
-        }
-        return current;
-    }
-
-    static Version VersionFolder(string claudeExe)
-    {
-        Version parsed;
-        string name = Directory.GetParent(claudeExe).Parent.Name;
-        return Version.TryParse(name, out parsed) ? parsed : new Version(0, 0);
-    }
-
-    // A standalone CLI install (native installer or npm) instead of an app's private copy.
-    static string OnPath(string exe)
-    {
-        foreach (string raw in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(';'))
-        {
-            string dir = raw.Trim();
-            if (dir.Length == 0) continue;
-            try
-            {
-                string candidate = Path.Combine(dir, exe);
-                if (File.Exists(candidate)) return candidate;
-            }
-            catch (ArgumentException) { }
-        }
-        return null;
-    }
-
-    static string FindCodex(string localAppData)
-    {
-        return Expand(localAppData, "OpenAI", "Codex", "bin", "*", "codex.exe")
-            .OrderByDescending(File.GetLastWriteTimeUtc)
-            .FirstOrDefault()
-            ?? OnPath("codex.exe");
-    }
-
-    static string FindClaude(string localAppData, string roamingAppData, string userProfile)
-    {
-        // The Claude app is an MSIX package, so its AppData path only exists from inside the app.
-        return Expand(localAppData, "Claude-Data", "*", "claude-code", "*", "*", "claude.exe")
-            .Concat(Expand(localAppData, "Packages", "Claude_*", "LocalCache", "Roaming", "Claude", "claude-code", "*", "*", "claude.exe"))
-            .Concat(Expand(roamingAppData, "Claude", "claude-code", "*", "*", "claude.exe"))
-            .OrderByDescending(VersionFolder)
-            .FirstOrDefault()
-            ?? OnPath("claude.exe")
-            ?? Expand(userProfile, ".local", "bin", "claude.exe").FirstOrDefault();
-    }
-
     static int Fail(string message)
     {
         MessageBox.Show(message, "Paseo Collab", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -95,7 +31,10 @@ static class PaseoCollab
         env["PASEO_ELECTRON_USER_DATA_DIR"] = Path.Combine(root, "desktop-data");
         env["PASEO_HOME"] = Path.Combine(root, "home");
         env["CODEX_HOME"] = Path.Combine(userProfile, ".codex");
-        var path = new List<string> { root, Path.Combine(root, @"desktop\resources\bin") };
+        // The shims come first: Paseo keeps this PATH for as long as it runs, while the Codex and
+        // Claude apps update themselves and delete the old CLI folder. The shims look up the current
+        // CLI on every start; the folders found now stay behind them as a fallback.
+        var path = new List<string> { root, Path.Combine(root, @"desktop\resources\bin"), Path.Combine(root, "shims") };
         // Codex is optional: without it the collab room runs Claude alone.
         if (codex != null) path.Add(Path.GetDirectoryName(codex));
         path.Add(Path.GetDirectoryName(claude));
@@ -124,13 +63,11 @@ static class PaseoCollab
     {
         string root = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
         string app = Path.Combine(root, @"desktop\Paseo.exe");
-        string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        string roamingAppData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
         string userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 
         if (!File.Exists(app)) return Fail("Paseo.exe를 찾지 못했습니다: " + app + "\n\n설치(Install.cmd)를 다시 실행해 주세요.");
-        string codex = FindCodex(localAppData);
-        string claude = FindClaude(localAppData, roamingAppData, userProfile);
+        string codex = CliLocator.FindCodex();
+        string claude = CliLocator.FindClaude();
         if (claude == null)
         {
             return Fail("Claude Code(claude.exe)를 찾지 못했습니다.\n\n"

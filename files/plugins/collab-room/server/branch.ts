@@ -4,7 +4,7 @@
 // workspace for the same project folder. Copying calls no model; the one short note each copy gets
 // (who its new peer is) is the only usage.
 import { spawn } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { appendFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import { createInterface } from "node:readline";
@@ -87,17 +87,15 @@ async function forkClaude(sessionId: string, transcript: string, title: string):
   return copy;
 }
 
-/** The Codex CLI the launcher puts on PATH: the newest one the Codex app installed. */
+/**
+ * The Codex CLI the launcher put on the daemon's PATH, so a fork is made by the same CLI that runs
+ * Paseo's Codex agents (the launcher picks the newest one the Codex app installed).
+ */
 function codexExecutable(): string {
-  const root = path.join(process.env.LOCALAPPDATA ?? "", "OpenAI", "Codex", "bin");
-  try {
-    const found = readdirSync(root)
-      .map((dir) => path.join(root, dir, "codex.exe"))
-      .filter((file) => existsSync(file))
-      .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
-    if (found[0]) return found[0];
-  } catch {
-    // No Codex app folder: fall back to PATH.
+  for (const dir of (process.env.PATH ?? "").split(path.delimiter)) {
+    if (!dir) continue;
+    const file = path.join(dir, "codex.exe");
+    if (existsSync(file)) return file;
   }
   return "codex";
 }

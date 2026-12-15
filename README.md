@@ -17,7 +17,7 @@ It is a personal project, tested on one Windows 11 PC with Paseo 0.20.3. The use
 - **Branch (분기).** Copies both agents' sessions with Claude Code's and Codex's own fork features into a new collab room, so the two rooms can go on separately. Copying calls no model; each copy gets one short note naming its new peer. The project folder is shared, not copied.
 - **Session badges.** "가져옴" marks an imported session, "앱에서 이어 씀" marks one later continued in the Claude or Codex app. Read from local transcript files only; no tokens.
 - **PDF viewer.** Shows PDFs, which Paseo lists only as binary files, as page images on the PC and the phone.
-- **Launcher.** `Paseo-Collab.exe` starts Paseo with this install's own data folder and the current Claude and Codex CLIs on `PATH` (their folders change on every app update).
+- **Launcher.** `Paseo-Collab.exe` starts Paseo with this install's own data folder and the current Claude and Codex CLIs on `PATH` (their folders change on every app update). Small `codex.exe` / `claude.exe` shims in `shims\` look up the current CLI each time an agent starts, so an app update while Paseo runs does not cut the connection.
 
 ## Requirements
 
@@ -56,7 +56,7 @@ User guide: [English PDF](docs/manual.en.pdf) · [Korean PDF](docs/manual.ko.pdf
 | --- | --- |
 | `Install.cmd`, `Install.ps1` | The installer. |
 | `files/plugins/collab-room/` | The Paseo plugin (TypeScript, React Native): the room panel and its server handlers. |
-| `files/launcher/` | The launcher source (`Paseo-Collab.cs`) and the message approver (`auto-approve-messages.mjs`). |
+| `files/launcher/` | The launcher source (`Paseo-Collab.cs`), the CLI lookup it shares with the shims (`CliLocator.cs`), the shim source (`CliShim.cs`) and the message approver (`auto-approve-messages.mjs`). |
 | `files/peer-rules.txt` | The system prompt added to every agent. |
 | `files/env.ps1`, `files/*.cmd`, `files/New-Collab.ps1` | Helper scripts copied into the install folder. |
 | `docs/` | The user guide in English and Korean (HTML source and PDF). |

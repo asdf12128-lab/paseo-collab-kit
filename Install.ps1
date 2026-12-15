@@ -174,9 +174,23 @@ $built = $false
 if (Test-Path $csc) {
     $cscArgs = @('/nologo', '/target:winexe', "/out:$launcher", '/r:System.Windows.Forms.dll')
     if (Test-Path "$InstallDir\launcher\paseo.ico") { $cscArgs += "/win32icon:$InstallDir\launcher\paseo.ico" }
-    $out = & $csc @cscArgs "$InstallDir\launcher\Paseo-Collab.cs" 2>&1
+    $out = & $csc @cscArgs "$InstallDir\launcher\Paseo-Collab.cs" "$InstallDir\launcher\CliLocator.cs" 2>&1
     $built = ($LASTEXITCODE -eq 0) -and (Test-Path $launcher)
     if (-not $built) { Say ($out | Out-String) }
+
+    # codex.exe / claude.exe shims at a fixed path: they find the current CLI on every start, so an
+    # app update while Paseo runs does not cut the connection. Optional: without them the launcher
+    # still puts the CLI folders it found at start on PATH.
+    $shims = Join-Path $InstallDir 'shims'
+    New-Item -ItemType Directory -Force $shims | Out-Null
+    Get-Process codex, claude -ErrorAction SilentlyContinue |
+        Where-Object { $_.Path -and $_.Path.StartsWith($shims, [StringComparison]::OrdinalIgnoreCase) } | Stop-Process -Force
+    $shimOut = & $csc /nologo /target:exe "/out:$shims\codex.exe" "$InstallDir\launcher\CliShim.cs" "$InstallDir\launcher\CliLocator.cs" 2>&1
+    if ($LASTEXITCODE -eq 0) {
+        Copy-Item "$shims\codex.exe" "$shims\claude.exe" -Force
+        Say 'CLI 연결: 앱이 업데이트돼도 최신 CLI를 찾는 중계 파일을 만듦'
+    }
+    else { Say ($shimOut | Out-String) }
 }
 if (-not $built) {
     if (-not (Test-Path (Join-Path $files 'Paseo-Collab.exe'))) { Stop-Install '실행 파일(Paseo-Collab.exe)을 만들지 못했습니다.' }

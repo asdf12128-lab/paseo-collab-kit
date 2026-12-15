@@ -2,14 +2,23 @@
 $PaseoRoot = $PSScriptRoot
 
 function Find-OnPath([string]$Exe) {
-    $found = Get-Command $Exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    # Skip the shims (see CliLocator.cs): they stand in for the CLI and are not one.
+    $found = Get-Command $Exe -CommandType Application -All -ErrorAction SilentlyContinue |
+        Where-Object { (Get-Item $_.Source).VersionInfo.ProductName -ne 'Paseo Collab CLI shim' } | Select-Object -First 1
     if ($found) { Get-Item $found.Source }
 }
 
 # The Codex and Claude apps keep their CLI under a folder that changes on every update,
 # so look up the current one on each launch instead of storing a path.
-$codexExe = Get-ChildItem "$env:LOCALAPPDATA\OpenAI\Codex\bin\*\codex.exe" -ErrorAction SilentlyContinue |
-    Sort-Object LastWriteTime -Descending | Select-Object -First 1
+# Newer Codex apps (MSIX) bundle the CLI in the package and stop updating the bin folder. The
+# WindowsApps folder cannot be listed, so the package folder comes from the package registry.
+$codexPackages = 'HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Packages'
+$codexExe = @(
+    Get-ChildItem "$env:LOCALAPPDATA\OpenAI\Codex\bin\*\codex.exe" -ErrorAction SilentlyContinue
+    Get-ChildItem $codexPackages -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -like 'OpenAI.Codex_*' } |
+        ForEach-Object { Join-Path (Get-ItemProperty $_.PSPath).PackageRootFolder 'app\resources\codex.exe' } |
+        Where-Object { Test-Path $_ } | ForEach-Object { Get-Item $_ }
+) | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if (-not $codexExe) { $codexExe = Find-OnPath 'codex.exe' }
 # The Claude app is an MSIX package, so its AppData path only exists from inside the app.
 # Check the real on-disk locations too, so this also works from a normal terminal or Explorer.
@@ -34,7 +43,9 @@ if ($CollabCodex -and -not $codexExe) { throw 'collab.json turns Codex on, but c
 $env:PASEO_HOME = "$PaseoRoot\home"
 $env:CODEX_HOME = "$env:USERPROFILE\.codex"
 # The desktop app bundles the CLI, so scripts always match the daemon's version after an app update.
-$pathParts = @("$PaseoRoot\desktop\resources\bin")
+# The shims look up the current Codex/Claude CLI on every start (same as the daemon's PATH); the
+# folders found above stay behind them as a fallback.
+$pathParts = @("$PaseoRoot\desktop\resources\bin", "$PaseoRoot\shims")
 if ($codexExe) { $pathParts += $codexExe.DirectoryName }
 $pathParts += $claudeExe.DirectoryName
 $env:PATH = (($pathParts + $env:PATH) -join ';')
