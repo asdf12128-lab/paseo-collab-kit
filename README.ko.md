@@ -4,7 +4,7 @@
 
 [Paseo](https://github.com/getpaseo/paseo)에서 한 프로젝트의 Claude Code 에이전트와 Codex 에이전트를 짝지어, 두 대화를 **협업방** 한 화면에서 보며 일을 맡기는 Windows용 설정 키트입니다. 사용자는 두 에이전트에게 함께 지시하고, 두 에이전트는 Paseo의 메시지 도구로 서로 이야기합니다.
 
-개인 프로젝트이며, Windows 11 PC 한 대와 Paseo 0.20.3에서 확인했습니다.
+개인 프로젝트이며, Windows 11 PC 한 대와 Paseo 0.21.5에서 확인했습니다.
 
 ## 기능
 

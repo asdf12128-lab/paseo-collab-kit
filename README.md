@@ -4,7 +4,7 @@ English | [한국어](README.ko.md)
 
 A Windows setup for [Paseo](https://github.com/getpaseo/paseo) that pairs one Claude Code agent with one Codex agent in the same project and shows both conversations in one panel, the **collab room**. You talk to both, and they talk to each other through Paseo's own messaging tool.
 
-It is a personal project, tested on one Windows 11 PC with Paseo 0.20.3. The user interface is in Korean.
+It is a personal project, tested on one Windows 11 PC with Paseo 0.21.5. The user interface is in Korean.
 
 ## What you get
 

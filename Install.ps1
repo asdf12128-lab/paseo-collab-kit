@@ -15,10 +15,10 @@ $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 # The collab room plugin is tested with this Paseo version. The hash comes from the release's latest.yml.
-$PaseoVersion = '0.20.3'
+$PaseoVersion = '0.21.5'
 $SetupName = "Paseo-Setup-$PaseoVersion-x64.exe"
-$SetupSize = 165417359
-$SetupSha512 = 'poFJlaMvRIR4hTJv6sVhK9hsWKZCquGh48fSl9Xql2JlTfW2hZeS81vPiMVT8UkdoFw7EMG0UEQTBOQm0reeig=='
+$SetupSize = 166494035
+$SetupSha512 = 'ex4YHNIBFCL4g3SjcKxFQlZNON30EtTWw+LNgF7fTtZZr7QkMf3z/tlv7fMibcvw2ybOpAuu6BWsSkczFWo9UQ=='
 $SetupUrl = "https://github.com/getpaseo/paseo/releases/download/v$PaseoVersion/$SetupName"
 $Kit = $PSScriptRoot
 $Utf8 = New-Object Text.UTF8Encoding($false)
